@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dextrgames.com/sitemap.xml

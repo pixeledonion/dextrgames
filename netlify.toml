@@ -1,0 +1,4 @@
+# Dextr Games website. build.py writes the site into public/, which Netlify publishes.
+[build]
+  publish = "public"
+# Response headers are in _headers (copied into public/ by build.py).
