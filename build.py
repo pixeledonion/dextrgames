@@ -27,8 +27,8 @@ GAMES = {
         'web': 'https://swarm-echo.netlify.app',
         'ios': '', 'android': '',
         'privacy_src': '../swarm-echo-repo/web/privacy.html',
-        'tag': 'Hear the swarm. Play it back. Blow it up.',
-        'blurb': 'An alien swarm sings you a riff, one ship per note. Play it back on the pads in time and every ship you hit explodes.',
+        'tag': 'Hear the swarm. Play it back. Lights out.',
+        'blurb': 'An alien swarm sings you a riff, one ship per note. Play it back on the pads, in time, and every ship you hit goes dark. Nail it and it shatters into glass.',
     },
     'hive-overdrive': {
         'name': 'Hive Overdrive',
@@ -167,14 +167,14 @@ def build():
 </section>
 <section class="prose">
   <h2 class="sec">How it plays</h2>
-  <p>An alien swarm slides into formation and sings you a phrase, one ship per note, firing at you as it plays. Then it's your turn: echo the phrase back on the coloured pads, in time with the beat, and every ship you hit blows up.</p>
-  <p>Each level builds a 32-bar song in four parts. Get through them and the boss dances in, and you play the whole song to take it down.</p>
+  <p>An alien swarm slides into formation and sings you a riff, one ship per note. Then it's your turn: echo it back on the glowing pads, in time with the beat. Every note you hit dims a ship, and a perfect one shatters it into glass.</p>
+  <p>Each boss has three practice stages: the bass line, the riff, then a whole section of its song. Clear them and the boss dances in to sing the whole thing, once. Reach the last note to win a trophy.</p>
   <ul class="feat">
     <li><b>12 bosses, 12 original songs</b>, from electro hip hop to thrash metal.</li>
     <li><b>Tap, hold and chord.</b> Short notes, long notes and two-pad chords on the later bosses.</li>
     <li><b>Daily Remix</b>: a new mix of riffs from the bosses you've beaten, every day. Clear it to win a Golden Heart.</li>
-    <li><b>Boss Rush</b>: boss songs back to back in one run, with your hearts carrying over.</li>
-    <li><b>World leaderboards</b>, only if you choose to post. No accounts, no ads.</li>
+    <li><b>Boss Rush</b>: boss songs back to back in one run, with your score and lives carrying over.</li>
+    <li><b>World rankings</b>, only if you choose to post. No accounts, no ads.</li>
   </ul>
 </section>
 <section class="bosses">
@@ -185,7 +185,7 @@ def build():
 </section>
 <section class="prose links-row">
   <p><a href="/swarm-echo/privacy/">Privacy policy</a> · <a href="/support/#swarm-echo">Support</a></p>
-</section>''', 'Swarm Echo is a neon call-and-response rhythm game: hear the alien swarm play a riff, echo it back in time and blow every ship away. 12 bosses, 12 original songs.',
+</section>''', 'Swarm Echo is a neon call-and-response rhythm game: hear the alien swarm sing a riff, echo it back in time and take down all 12 bosses. 12 bosses, 12 original songs.',
         accent=se['accent'])
 
     # Hive Overdrive
@@ -231,8 +231,8 @@ def build():
   <h3>Where is my progress saved?</h3>
   <p>On your device. There are no accounts, so deleting the app (or clearing the website's data in your browser) also deletes your progress.</p>
   <h3>The notes feel late or early</h3>
-  <p>Bluetooth headphones and speakers add a delay. For the best timing play with the phone's own speaker or wired headphones.</p>
-  <h3>Remove my leaderboard score</h3>
+  <p>Wireless headphones and speakers add a delay. In the game, open Settings and raise Audio delay until your taps feel on time. The phone's own speaker or wired headphones give the best timing.</p>
+  <h3>Remove my score from the rankings</h3>
   <p>Email your initials, the scores and roughly when you played, and they'll be removed.</p>
 
   <h2 id="hive-overdrive" class="sec">Hive Overdrive</h2>
