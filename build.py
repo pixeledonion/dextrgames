@@ -315,7 +315,26 @@ def build():
     open(os.path.join(OUT, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         ''.join(f'  <url><loc>{SITE}/{u}</loc></url>\n' for u in urls) + '</urlset>\n')
+    fingerprint()
     print('built', OUT)
+
+def fingerprint():
+    """29 Dec: phones keep /img and /assets files for 7 days (_headers), so after an update a returning visitor could still
+    see the old Swarm Echo icon. Every page's links to those files get ?v=<first 8 characters of the file's hash>: when a
+    file changes, its link changes, and phones fetch the new one straight away."""
+    import hashlib, re
+    pat = re.compile(r'((?:src|href|content)=")(' + re.escape(SITE) + r')?(/(?:img|assets)/[^"?#]+)(")')
+    def stamp(m):
+        f = os.path.join(OUT, m.group(3).lstrip('/'))
+        if not os.path.isfile(f): return m.group(0)
+        v = hashlib.sha1(open(f, 'rb').read()).hexdigest()[:8]
+        return f'{m.group(1)}{m.group(2) or ""}{m.group(3)}?v={v}{m.group(4)}'
+    for d, _, files in os.walk(OUT):
+        for name in files:
+            if not name.endswith('.html'): continue
+            path = os.path.join(d, name); html = open(path, encoding='utf-8').read()
+            new = pat.sub(stamp, html)
+            if new != html: open(path, 'w', encoding='utf-8').write(new)
 
 if __name__ == '__main__':
     build()
