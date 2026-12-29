@@ -49,7 +49,7 @@ main { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 .kicker { font: 500 13px var(--display); letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
 .gt { font: 700 clamp(36px, 9vw, 60px)/1.05 var(--display); letter-spacing: .02em; margin: 0 0 10px; color: #fff;
   text-shadow: 0 0 22px color-mix(in srgb, var(--accent, #3ff5ff) 55%, transparent); }
-.lede { font-size: 19px; color: #d9d2ee; margin: 0 0 22px; max-width: 34em; }
+.lede { font-size: 19px; color: #d9d2ee; margin: 0 0 22px; max-width: 34em; text-wrap: balance; }   /* balanced lines: no lone last word (29 Dec) */
 
 /* Home hero */
 .hero { text-align: center; padding: 56px 0 8px; }
@@ -87,6 +87,9 @@ main { max-width: 960px; margin: 0 auto; padding: 0 20px; }
 .art img { display: block; width: 100%; }
 .se-art { padding: 10px 20px; background: radial-gradient(closest-side, rgba(63,245,255,.12), transparent); }
 .se-art svg { display: block; width: 100%; height: auto; }
+.art.se-art { margin-bottom: 0; }
+.se-wm { margin: 0 auto 14px; max-width: 440px; }   /* the SWARM ECHO wordmark under the logo art (29 Dec, as in the game) */
+.se-wm svg { display: block; width: 100%; height: auto; overflow: visible; }
 .hero.game .lede { margin-left: auto; margin-right: auto; }
 
 /* Buttons */

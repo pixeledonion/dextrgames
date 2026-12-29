@@ -157,11 +157,14 @@ def build():
     # Swarm Echo
     bosses = open(os.path.join(ROOT, 'parts', 'swarm-echo-bosses.html'), encoding='utf-8').read()
     title_art = open(os.path.join(ROOT, 'parts', 'swarm-echo-title.svg'), encoding='utf-8').read()
+    # 29 Dec: the logo as in the game (Y9): the boss and pads, then SWARM ECHO in Orbitron with two echo outlines, drawn as
+    # shapes (parts/swarm-echo-wordmark.svg) so the site still loads no fonts from anywhere
+    wordmark = open(os.path.join(ROOT, 'parts', 'swarm-echo-wordmark.svg'), encoding='utf-8').read()
     page('swarm-echo/', 'Swarm Echo', f'''
 <section class="hero game" style="--accent2:{se['accent2']}">
   <div class="art se-art">{title_art}</div>
+  <h1 class="gt se-wm">{wordmark}</h1>
   <p class="kicker">{esc(se['genre'])}</p>
-  <h1 class="gt">Swarm Echo</h1>
   <p class="lede">{esc(se['tag'])}</p>
   {store_buttons(se, 'swarm-echo')}
 </section>
