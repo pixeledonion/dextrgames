@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, 'public')
 SITE = 'https://dextrgames.com'
 EMAIL = 'derrick.sandy@icloud.com'
-YEAR = '2026'
+YEAR = '2026–2027'
 
 # Store links. Leave '' until the app is live; the buttons then say
 # "Coming soon" and the /get smart links send people to the game's page.
@@ -25,8 +25,9 @@ GAMES = {
         'accent': '#3ff5ff',
         'accent2': '#ff4fd8',
         'web': 'https://swarm-echo.netlify.app',
+        'play': False,   # 1 Jan 2027 (Del): no browser version, the game is sold in the app stores
         'ios': '', 'android': '',
-        'privacy_src': '../swarm-echo-repo/web/privacy.html',
+        'privacy_src': '../swarm-echo/web/privacy.html',
         'tag': 'Hear the swarm. Play it back. Blow it up.',
         'blurb': 'An alien swarm sings you a riff, one ship per note. Play it back on the pads in time and every ship you hit explodes.',
     },
@@ -36,6 +37,7 @@ GAMES = {
         'accent': '#ff4fd8',
         'accent2': '#ffd23f',
         'web': 'https://hive-overdrive.netlify.app',
+        'play': True,
         'ios': '', 'android': '',
         'privacy_src': '../hive-overdrive/web/privacy.html',
         'tag': 'Drag to fly. Never stop shooting.',
@@ -108,12 +110,18 @@ def store_buttons(g, slug):
              f'<small>{"Download on the" if g["ios"] else "Coming soon to the"}</small>App Store</a>')
     b.append(f'<a class="btn store{"" if g["android"] else " soon"}" {"href=" + chr(34) + g["android"] + chr(34) if g["android"] else "aria-disabled=" + chr(34) + "true" + chr(34)}>'
              f'<small>{"Get it on" if g["android"] else "Coming soon to"}</small>Google Play</a>')
-    b.append(f'<a class="btn play" href="{g["web"]}"><small>Free preview</small>Play in your browser</a>')
+    if g['play']: b.append(f'<a class="btn play" href="{g["web"]}"><small>Free preview</small>Play in your browser</a>')
     return '<div class="btns">' + ''.join(b) + '</div>'
 
 # ---------------------------------------------------------------- pages
 
 def build():
+    # a game's policy file isn't on this computer (another branch, or not downloaded): keep the page already published
+    kept = {}
+    for slug, g in GAMES.items():
+        page_now = os.path.join(OUT, slug, 'privacy', 'index.html')
+        if not os.path.isfile(os.path.join(ROOT, g['privacy_src'])) and os.path.isfile(page_now):
+            kept[slug] = open(page_now, encoding='utf-8').read(); print('kept the published policy:', slug)
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
     os.makedirs(OUT)
@@ -171,13 +179,14 @@ def build():
 <section class="prose">
   <h2 class="sec">How it plays</h2>
   <p>An alien swarm slides into formation and sings you a phrase, one ship per note, firing at you as it plays. Then it's your turn: echo the phrase back on the coloured pads, in time with the beat, and every ship you hit blows up.</p>
-  <p>Each level builds a 32-bar song in four parts. Get through them and the boss dances in, and you play the whole song to take it down.</p>
+  <p>Each level teaches you a 32-bar song in stages. Get through them and the boss dances in, and you play the whole song to take it down.</p>
   <ul class="feat">
     <li><b>12 bosses, 12 original songs</b>, from electro hip hop to thrash metal.</li>
+    <li><b>Free to download.</b> Bosses 1–4 are free. One purchase opens the other 8 bosses and songs.</li>
     <li><b>Tap, hold and chord.</b> Short notes, long notes and two-pad chords on the later bosses.</li>
     <li><b>Daily Remix</b>: a new mix of riffs from the bosses you've beaten, every day. Clear it to win a Golden Heart.</li>
     <li><b>Boss Rush</b>: boss songs back to back in one run, with your hearts carrying over.</li>
-    <li><b>World leaderboards</b>, only if you choose to post. No accounts, no ads.</li>
+    <li><b>World leaderboards</b>, only if you choose to join. No accounts, no ads.</li>
   </ul>
 </section>
 <section class="bosses">
@@ -234,9 +243,9 @@ def build():
   <h3>Where is my progress saved?</h3>
   <p>On your device. There are no accounts, so deleting the app (or clearing the website's data in your browser) also deletes your progress.</p>
   <h3>The notes feel late or early</h3>
-  <p>Bluetooth headphones and speakers add a delay. For the best timing play with the phone's own speaker or wired headphones.</p>
+  <p>Bluetooth headphones and speakers add a delay. For the best timing play with the phone's own speaker or wired headphones, or open Settings and raise <b>Audio delay</b> until your taps feel on time.</p>
   <h3>Remove my leaderboard score</h3>
-  <p>Email your initials, the scores and roughly when you played, and they'll be removed.</p>
+  <p>In the game, open Settings and tap <b>Reset progress</b>. Your scores come off the leaderboard straight away, and your progress in the game starts again from boss 1. To keep your progress, email your initials, the scores and roughly when you played, and the scores will be removed for you.</p>
 
   <h2 id="hive-overdrive" class="sec">Hive Overdrive</h2>
   <h3>Where is my progress saved?</h3>
@@ -267,13 +276,16 @@ def build():
 
     # Game privacy policies, copied from each game's repo
     for slug, g in GAMES.items():
+        d = os.path.join(OUT, slug, 'privacy'); os.makedirs(d, exist_ok=True)
+        if slug in kept:
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(kept[slug]); continue
         src = os.path.join(ROOT, g['privacy_src'])
         s = open(src, encoding='utf-8').read()
         s = re.sub(r'<link rel="canonical"[^>]*>', '', s)
+        s = re.sub(r'<!--.*?-->\n?', '', s, flags=re.S)   # notes to ourselves stay in the game's repo
         s = s.replace('</head>', f'<link rel="canonical" href="{SITE}/{slug}/privacy/">\n<link rel="icon" href="/img/favicon-32.png" sizes="32x32">\n</head>', 1)
         s = s.replace(g['web'] + '/privacy', f'{SITE}/{slug}/privacy/')
         s = s.replace('<main>', f'<main>\n<p><a href="/{slug}/">← {esc(g["name"])}</a> · <a href="/">Dextr Games</a></p>', 1)
-        d = os.path.join(OUT, slug, 'privacy'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(s)
 
     # Smart links: /swarm-echo/get sends iPhones to the App Store, Android

@@ -1,9 +1,10 @@
 # Renders the site's icon and share images with a headless browser.
-import asyncio, sys
+import asyncio, os, pathlib, sys
 sys.path.insert(0, '.')
+HERE = pathlib.Path(os.path.abspath(__file__)).parent.as_uri()
 from build import mark_svg
 from playwright.async_api import async_playwright
-FONT = "@font-face{font-family:Ox;font-weight:700;src:url(file:///home/claude/dextr-site/assets/oxanium-700.woff2)}@font-face{font-family:Ox;font-weight:500;src:url(file:///home/claude/dextr-site/assets/oxanium-500.woff2)}"
+FONT = f"@font-face{{font-family:Ox;font-weight:700;src:url({HERE}/assets/oxanium-700.woff2)}}@font-face{{font-family:Ox;font-weight:500;src:url({HERE}/assets/oxanium-500.woff2)}}"
 icon = f"""<style>{FONT}body{{margin:0}}div{{width:512px;height:512px;display:grid;place-items:center;
 background:radial-gradient(circle at 50% 40%,#1d1038,#07040f 70%)}}.mark{{filter:drop-shadow(0 0 14px rgba(63,245,255,.7)) drop-shadow(0 0 30px rgba(255,79,216,.45))}}</style>
 <div>{mark_svg(300,'i')}</div>"""
@@ -17,7 +18,7 @@ p{{margin:0;font-weight:500;font-size:26px;letter-spacing:.9em;padding-left:.9em
 .g img{{width:72px;height:72px;border-radius:18px;vertical-align:middle;margin-right:14px}}
 .g span{{display:flex;align-items:center}}</style>
 <div class="w">{mark_svg(120,'o')}<h1>DEXTR</h1><p>GAMES</p>
-<div class="g"><span><img src="file:///home/claude/dextr-site/img/swarm-echo-icon.png">Swarm Echo</span><span><img src="file:///home/claude/dextr-site/img/hive-overdrive-icon.png">Hive Overdrive</span></div></div>"""
+<div class="g"><span><img src="{HERE}/img/swarm-echo-icon.png">Swarm Echo</span><span><img src="{HERE}/img/hive-overdrive-icon.png">Hive Overdrive</span></div></div>"""
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
